@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Codex IA</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            background: #3b82f6;
+            color: white;
+            border: none;
+        }
+
+        .result {
+            margin-top: 20px;
+            background: #020617;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Codex IA</h2>
+
+    <input id="question" placeholder="Ex: offre 500€ sans validation ?" />
+
+    <button onclick="envoyer()">Analyser</button>
+
+    <div class="result" id="resultat"></div>
+</div>
+
+<script>
+async function envoyer() {
+    const question = document.getElementById("question").value;
+
+    const res = await fetch("http://127.0.0.1:8000/decision", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ question })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("resultat").innerHTML =
+        "<b>Décision :</b><br>" + data.decision;
+}
+</script>
+
+</body>
+</html>

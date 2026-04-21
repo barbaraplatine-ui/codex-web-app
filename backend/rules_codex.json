@@ -1,0 +1,38 @@
+[
+  {
+    "id": "RULE_001",
+    "projet": "IA_300_POUR_100",
+    "priorite": 1,
+    "type_regle": "autorisation_conditionnelle",
+    "champ_condition": "montant",
+    "operateur": "<=",
+    "valeur_condition": 1000,
+    "decision": "Une offre peut être produite sans validation si le montant est inférieur ou égal à 1000€.",
+    "actif_retrieval": true,
+    "valide_metier": true
+  },
+  {
+    "id": "RULE_002",
+    "projet": "IA_300_POUR_100",
+    "priorite": 2,
+    "type_regle": "interdiction_generale",
+    "champ_condition": null,
+    "operateur": null,
+    "valeur_condition": null,
+    "decision": "Une offre ne peut être produite sans validation métier.",
+    "actif_retrieval": true,
+    "valide_metier": true
+  },
+  {
+    "id": "RULE_003",
+    "projet": "IA_300_POUR_100",
+    "priorite": 3,
+    "type_regle": "obligation_critique",
+    "champ_condition": null,
+    "operateur": null,
+    "valeur_condition": null,
+    "decision": "Toute offre doit être validée par le service risque.",
+    "actif_retrieval": true,
+    "valide_metier": true
+  }
+]
